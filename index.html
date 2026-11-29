@@ -1,67 +1,125 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>آفاق المعرفة</title>
 <meta name="description" content="مدونة عربية للعلوم والتاريخ والطب والتقنية، مع قراءة دون اتصال">
-<meta name="theme-color" content="#1f3a5f">
+<meta name="theme-color" content="#243020">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.svg">
 <link rel="apple-touch-icon" href="icon-192.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets.css">
 <style>
-:root{--paper:#f3e9d2;--card:#fffaf0;--ink:#3a2a14;--navy:#1f3a5f;--red:#9a2c2c;--gold:#b8923a;--green:#2f4a33}
+:root{--paper:#f4ecd9;--card:#f8f0dc;--ink:#4a3220;--ink2:#3a2a14;--gold:#d9b45f;--gold2:#b8923f;--wood:#5a3820;--olive:#3c4b2c;--olive2:#243020;--beige:#e9dcc0;--red:#b3261e;--navy:#14284b;--b1:#516239;--b2:#2b3822;--head:#14284b;--line:#d9c9a0}
+html[data-theme=eye]{--paper:#e8dfc2;--card:#efe6c8;--ink:#3b3320;--ink2:#2e2814;--line:#cbbf94;--beige:#ddd2ad}
+html[data-theme=night]{--paper:#171a14;--card:#20251b;--ink:#e6dcc0;--ink2:#f0e6c8;--head:#e9cb73;--red:#ff8a80;--line:#3d4533;--beige:#2a3022}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.9 "Cairo","Tajawal","Noto Naskh Arabic",system-ui,sans-serif}
-header{background:var(--navy);color:#f3e6c8;padding:14px 16px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:24px}
-header p{margin:0;font-size:14px;color:#e0d2a8}
-#st{float:left;font-size:13px;background:#2f4a33;border:1px solid var(--gold);border-radius:12px;padding:0 10px;margin-top:6px}
-main{max-width:760px;margin:0 auto;padding:12px}
-.bar{display:flex;gap:8px;margin:8px 0}
-.bar input{flex:1;padding:10px;border:1px solid var(--gold);border-radius:8px;background:var(--card);font:inherit;min-width:0}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
-.chips button{flex:none;padding:6px 14px;border:1px solid var(--gold);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.chips button.on{background:var(--green);color:#f3e6c8}
-.item{display:block;background:var(--card);border:1px solid #d9c9a0;border-radius:10px;padding:12px 14px;margin:0 0 12px;color:inherit;text-decoration:none}
-.item h2{margin:0 0 4px;font-size:19px;color:var(--navy);line-height:1.6}
-.item small{color:#7a6a45}
-.item p{margin:6px 0 0;font-size:15px}
-article{background:var(--card);border:1px solid #d9c9a0;border-radius:10px;padding:14px 16px}
-article h1{font-size:23px;color:var(--navy);line-height:1.6}
-article img{max-width:100%;height:auto;border-radius:6px}
-article figure{margin:12px 0}
-article figcaption{font-size:14px;color:#7a6a45}
-article a{color:var(--red)}
-.btn{display:inline-block;margin:6px 6px 0 0;padding:8px 16px;border-radius:10px;background:var(--green);color:#f3e6c8;border:1px solid var(--gold);font:inherit;cursor:pointer;text-decoration:none}
-.note{font-size:14px;color:#7a6a45;margin:10px 0}
-footer{max-width:760px;margin:0 auto;padding:14px;font-size:13px;color:#7a6a45;text-align:center}
+html,body{margin:0}
+body{background:var(--paper) var(--bgimg) center/cover fixed;color:var(--ink);font:15px/1.9 "Noto Sans Arabic",system-ui,sans-serif}
+html[data-theme=night] body{background-blend-mode:multiply}
+h1,h2,h3,.brand{font-family:"Aref Ruqaa","Katibeh",serif;color:var(--head)}
+a{color:var(--red)}
+header{background:linear-gradient(var(--olive),var(--olive2));border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5;color:#f4ecd9}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;max-width:900px;margin:0 auto}
+.top svg{width:46px;height:46px;flex:none}
+.brand{font-weight:700;font-size:28px;line-height:1.2;color:#e9cb73;margin:0}
+.tag{font-size:12px;color:#e9dcc0;margin:0}
+.tools{margin-right:auto;display:flex;gap:6px;align-items:center}
+.tools button,#st{font:inherit;font-size:12px;background:#2b3822;color:#f4ecd9;border:1px solid var(--gold);border-radius:6px;padding:2px 8px;cursor:pointer}
+#st{cursor:default}
+.ticker{background:#14210f;color:#e9cb73;overflow:hidden;white-space:nowrap;font-size:13px;border-top:1px solid #3c4b2c}
+.ticker span{display:inline-block;padding-inline-start:100%;animation:tk 60s linear infinite}
+@keyframes tk{to{transform:translateX(100%)}}
+nav{display:flex;overflow-x:auto;background:linear-gradient(var(--b1),var(--b2));border-top:1px solid var(--gold2)}
+nav a{flex:none;color:#f4ecd9;text-decoration:none;padding:7px 14px;font-weight:600;font-size:14px;border-inline-start:1px solid #3c4b2c}
+nav a.on{background:var(--gold2);color:#1b1408}
+main{max-width:900px;margin:0 auto;padding:12px}
+.hero{height:96px;border-radius:3px 6px 6px 3px;border:1px solid var(--gold2);background:#3a2a14 var(--heroimg) center 40%/cover;margin-bottom:10px;position:relative}
+.box,article,.item,.card{background:var(--card);border:1px solid var(--line);border-radius:3px 6px 6px 3px}
+.box{padding:10px 14px;margin:0 0 12px;border-right:4px solid var(--gold)}
+.box h2{margin:0}
+.box.w{background:linear-gradient(to right,rgba(248,240,220,.97) 55%,rgba(248,240,220,.55)),var(--bookimg) left center/cover,var(--card)}
+html[data-theme=night] .box.w{background:linear-gradient(to right,rgba(32,37,27,.96) 55%,rgba(32,37,27,.7)),var(--bookimg) left center/cover,var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:0 0 14px}
+.card{padding:10px 12px}
+.card h3{margin:0 0 4px;font-size:21px}
+.card a{display:inline-block;margin:1px 0 1px 10px;font-size:14px;text-decoration:none;color:var(--ink)}
+.card a:hover{color:var(--red)}
+.item{display:block;padding:10px 14px;margin:0 0 10px;color:inherit;text-decoration:none}
+.item h2{margin:0 0 2px;font-size:22px;line-height:1.6}
+.item small{color:var(--gold2)}
+.item p{margin:4px 0 0;font-size:14px}
+article{padding:14px 16px;font-family:"Noto Naskh Arabic","Noto Sans Arabic",serif;font-size:17px}
+article h1{font-size:28px;line-height:1.6;margin:0}
+article img{max-width:100%;height:auto;border-radius:3px}
+article table{display:block;overflow-x:auto;max-width:100%}
+article pre{overflow-x:auto;direction:ltr}
+.quran,article .quran{font-family:"Amiri Quran",serif;font-size:22px}
+.btn{display:inline-block;margin:6px 0 6px 6px;padding:7px 16px;border-radius:6px;background:linear-gradient(var(--b1),var(--b2));color:#f4ecd9;border:1px solid var(--gold);font:inherit;cursor:pointer;text-decoration:none}
+.bar{display:flex;gap:8px;margin:0 0 10px}
+.bar input{flex:1;min-width:0;padding:9px;border:1px solid var(--gold2);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+.note{font-size:14px;color:var(--gold2);margin:10px 0}
+audio{width:100%;margin:6px 0}
+footer{max-width:900px;margin:0 auto;padding:14px;font-size:12px;text-align:center;color:var(--ink)}
+.sec{margin:14px 0 6px;font-size:22px}
 </style>
 </head>
 <body>
-<header><span id="st">...</span><h1>آفاق المعرفة</h1><p>نمضي مع الأفق إلى علمٍ أوسع</p></header>
+<header>
+<div class="top"><svg viewBox="0 0 120 120" width="46" height="46"><defs><linearGradient id="g3a4420120" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e19a"/><stop offset="0.55" stop-color="#d4a843"/><stop offset="1" stop-color="#a47b25"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#3a4420" stroke="url(#g3a4420120)" stroke-width="3"/><circle cx="60" cy="60" r="50.5" fill="none" stroke="url(#g3a4420120)" stroke-width="0.8"/><g stroke="url(#g3a4420120)" stroke-width="3" stroke-linecap="round"><line x1="60" y1="28" x2="60" y2="20"/><line x1="40" y1="34" x2="35" y2="27"/><line x1="80" y1="34" x2="85" y2="27"/><line x1="26" y1="48" x2="18" y2="44"/><line x1="94" y1="48" x2="102" y2="44"/></g><path d="M40 68 A20 20 0 0 1 80 68 Z" fill="url(#g3a4420120)"/><path d="M60 74 C48 68 32 68 20 72 L20 96 C32 92 48 92 60 98 Z" fill="#f8f0dc" stroke="url(#g3a4420120)" stroke-width="1.6"/><path d="M60 74 C72 68 88 68 100 72 L100 96 C88 92 72 92 60 98 Z" fill="#f8f0dc" stroke="url(#g3a4420120)" stroke-width="1.6"/><path d="M26 78 C36 76 46 77 55 80 M26 84 C36 82 46 83 55 86 M94 78 C84 76 74 77 65 80 M94 84 C84 82 74 83 65 86" stroke="#9a8a5a" stroke-width="1" fill="none"/><line x1="12" y1="68" x2="108" y2="68" stroke="url(#g3a4420120)" stroke-width="1.4"/></svg><div><p class="brand">آفاق المعرفة</p><p class="tag" id="tag">نمضي مع الأفق إلى علم أوسع</p></div>
+<div class="tools"><span id="st">...</span><button id="bt" title="theme">☀</button><button id="bl">EN</button><button id="br" title="rotate">⟳</button></div></div>
+<div class="ticker"><span id="tk">...</span></div>
+<nav id="nav"></nav>
+</header>
 <main id="app"></main>
-<footer>المحتوى من مدونة آفاق المعرفة: <a href="https://afaq-almaarifa-ar.blogspot.com/" target="_blank" rel="noopener">afaq-almaarifa-ar.blogspot.com</a>. التطبيق لا يتتبع ولا يعرض إعلانات.</footer>
+<footer id="ft"></footer>
 <script>
 (function(){
 var BLOG='https://afaq-almaarifa-ar.blogspot.com';
-var KEY='afaq-cache-v1';
+var KEY='afaq-cache-v2';
+var SECS=[
+['العلوم الطبيعية',['فلك وفضاء','فيزياء','كيمياء','أحياء','أرض وبيئة']],
+['الطب والصحة',['طب','تغذية','صحة نفسية','لياقة ونوم']],
+['علم النفس والسلوك',['علم النفس','تطوير الذات','العلاقات']],
+['التاريخ والحضارات',['تاريخ إسلامي','تاريخ مصر والعرب','حضارات قديمة','تاريخ العالم','شخصيات']],
+['الدين والعلوم الإسلامية',['المصحف الشريف','التفسير','أسباب النزول','التلاوات','علوم القرآن','الحديث وشرحه','السيرة النبوية','الإعجاز العلمي']],
+['التقنية والهندسة',['ذكاء اصطناعي','برمجة وإنترنت','هندسة','ابتكارات']],
+['الاقتصاد والمال',['اقتصاد','مال شخصي','ريادة أعمال']],
+['الأسرة والمجتمع',['تربية أطفال','الأسرة','المجتمع','التعليم']],
+['الفنون والأدب',['أدب وشعر','فنون','موسيقى وتاريخها','لغة وخط عربي']],
+['الفلسفة والفكر',['فلسفة','منطق','تاريخ الأفكار']],
+['الجغرافيا والسفر',['بلدان','رحلات','طبيعة']],
+['القانون والسياسة',['مفاهيم مبسطة']],
+['مهارات الحياة',['قراءة وتعلم','إنتاجية','كتب ومراجعات']]];
+var T={ar:{home:'الرئيسية',secs:'الأقسام',news:'أخبار',arts:'مقالات',aud:'صوتيات',vid:'فيديوهات',welcome:'أهلاً بك في آفاق المعرفة',wtxt:'مدونة عربية للعلوم والتاريخ والطب والتقنية والفكر. اختر قسماً أو ابدأ بأحدث المقالات.',latest:'أحدث المقالات',search:'ابحث',back:'الرجوع',open:'فتح المقال في المدونة',none:'لا توجد نتائج.',soon:'قريباً',tag:'نمضي مع الأفق إلى علم أوسع',members:'اقتراحات الأعضاء',loading:'جارٍ التحميل...',ok:'محدّث',cached:'محفوظ للقراءة دون اتصال',off:'دون اتصال',fail:'تعذر التحديث: نسخة محفوظة',nofeed:'تعذر التحميل. افتح التطبيق مرة وأنت متصل ليُحفظ المحتوى.',attr:'صورة الترويسة: Harewood House Old Library، Michael D Beckwith، ويكيميديا كومنز، ترخيص CC0.',foot:'المحتوى من مدونة آفاق المعرفة. التطبيق لا يتتبع ولا يعرض إعلانات.'},
+en:{home:'Home',secs:'Sections',news:'News',arts:'Articles',aud:'Audio',vid:'Videos',welcome:'Welcome to Afaq Al-Maarifa',wtxt:'An Arabic blog on science, history, medicine, technology and thought. Pick a section or start with the latest posts.',latest:'Latest posts',search:'Search',back:'Back',open:'Open post on the blog',none:'No results.',soon:'Coming soon',tag:'Heading to the horizon, toward wider knowledge',members:'Member suggestions',loading:'Loading...',ok:'Updated',cached:'Saved for offline reading',off:'Offline',fail:'Update failed: showing saved copy',nofeed:'Could not load. Open the app once while online to save the content.',attr:'Header image: Harewood House Old Library, Michael D Beckwith, Wikimedia Commons, CC0.',foot:'Content from the Afaq Al-Maarifa blog. No tracking, no ads.'}};
 var app=document.getElementById('app'),st=document.getElementById('st');
-var posts=[],cat='',q='';
+var posts=[],lang=ls('afaq-lang')||'ar',theme=ls('afaq-theme')||'day',statusKey='loading';
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}}
+function t(k){return T[lang][k];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
-function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){try{d.posts=d.posts.slice(0,40);localStorage.setItem(KEY,JSON.stringify(d));}catch(e2){try{d.posts=d.posts.slice(0,15);localStorage.setItem(KEY,JSON.stringify(d));}catch(e3){}}}}
+function save(){var d={t:Date.now(),posts:posts.slice(0,200)};try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){try{d.posts=d.posts.slice(0,60);localStorage.setItem(KEY,JSON.stringify(d));}catch(e2){try{d.posts=d.posts.slice(0,20);localStorage.setItem(KEY,JSON.stringify(d));}catch(e3){}}}}
 function map(j){return (j.feed.entry||[]).map(function(e){
   var alt=(e.link||[]).filter(function(l){return l.rel==='alternate';})[0];
   var html=(e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'';
   var tmp=document.createElement('div');tmp.innerHTML=html;
+  var au=(html.match(/https?:[^"'\s<>]+\.(?:mp3|ogg|m4a|wav)/i)||[])[0]||'';
   return {id:e.id.$t.split('post-')[1]||e.id.$t,title:e.title.$t,date:e.published.$t.slice(0,10),url:alt?alt.href:BLOG,
-    cats:(e.category||[]).map(function(c){return c.term;}),html:html,snip:(tmp.textContent||'').replace(/\s+/g,' ').trim().slice(0,150)};});}
+    cats:(e.category||[]).map(function(c){return c.term;}),html:html,audio:au,snip:(tmp.textContent||'').replace(/\s+/g,' ').trim().slice(0,150)};});}
+function merge(arr){var m={};posts.forEach(function(p){m[p.id]=p;});arr.forEach(function(p){m[p.id]=p;});
+  posts=Object.keys(m).map(function(k){return m[k];}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});}
 function jsonp(url,cb,fail){
-  var n='afaqcb'+Date.now(),s=document.createElement('script'),done=0;
+  var n='afaqcb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script'),done=0;
   window[n]=function(j){done=1;cb(j);s.remove();delete window[n];};
-  s.src=url+'&callback='+n;s.onerror=function(){if(!done){fail();s.remove();}};
-  document.head.appendChild(s);setTimeout(function(){if(!done)fail();},12000);
+  s.src=url+(url.indexOf('?')>-1?'&':'?')+'callback='+n;s.onerror=function(){if(!done){done=1;fail();s.remove();}};
+  document.head.appendChild(s);setTimeout(function(){if(!done){done=1;fail();}},12000);
 }
+function feed(path,cb,fail){jsonp(BLOG+'/feeds/posts/default'+path,function(j){try{if(!(j&&j.feed&&Array.isArray(j.feed.entry))){if(j&&j.feed&&!j.feed.entry){cb([]);return;}throw 1;}cb(map(j));}catch(e){fail();}},fail);}
 function sanitize(html){
   var OK={P:1,BR:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,UL:1,OL:1,LI:1,BLOCKQUOTE:1,PRE:1,CODE:1,A:1,IMG:1,STRONG:1,EM:1,B:1,I:1,U:1,S:1,SPAN:1,DIV:1,TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1,FIGURE:1,FIGCAPTION:1,HR:1,SMALL:1,SECTION:1,ARTICLE:1,SUB:1,SUP:1};
   var AT={href:1,src:1,alt:1,title:1,dir:1,lang:1,colspan:1,rowspan:1,'class':1};
@@ -79,37 +137,76 @@ function sanitize(html){
   });
   return d.body.innerHTML;
 }
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function cats(){var m={};posts.forEach(function(p){p.cats.forEach(function(c){if(c!=='مقالات'&&c!=='أخبار')m[c]=1;});});return Object.keys(m);}
-function list(){
-  var cs=['الكل','أخبار','مقالات'].concat(cats());
-  var items=posts.filter(function(p){
-    return (!cat||cat==='الكل'||p.cats.indexOf(cat)>-1)&&(!q||(p.title+' '+p.snip).indexOf(q)>-1);});
-  app.innerHTML='<div class="bar"><input id="q" type="search" placeholder="ابحث" aria-label="بحث" value="'+esc(q)+'"></div>'
-   +'<div class="chips">'+cs.map(function(c){return '<button data-c="'+esc(c)+'" class="'+((cat||'الكل')===c?'on':'')+'">'+esc(c)+'</button>';}).join('')+'</div>'
-   +(items.length?items.map(function(p){return '<a class="item" href="#p='+encodeURIComponent(p.id)+'"><h2>'+esc(p.title)+'</h2><small>'+esc(p.date)+' | '+esc(p.cats.filter(function(c){return c!=='مقالات'&&c!=='أخبار';}).join('، '))+'</small><p>'+esc(p.snip)+'</p></a>';}).join(''):'<p class="note">لا توجد نتائج.</p>');
-  document.getElementById('q').oninput=function(e){q=e.target.value.trim();var pos=e.target.selectionStart;list();var i=document.getElementById('q');i.focus();i.setSelectionRange(pos,pos);};
-  [].forEach.call(app.querySelectorAll('.chips button'),function(b){b.onclick=function(){cat=b.getAttribute('data-c');list();};});
+function setStatus(k){statusKey=k;st.textContent=t(k);}
+function chrome(){
+  document.documentElement.setAttribute('data-theme',theme);
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('tag').textContent=t('tag');
+  document.getElementById('bl').textContent=lang==='ar'?'EN':'ع';
+  document.getElementById('bt').textContent=theme==='day'?'☀':theme==='eye'?'◐':'☾';
+  var h=location.hash||'#';
+  var items=[['#','home'],['#secs','secs'],['#l='+encodeURIComponent('أخبار'),'news'],['#l='+encodeURIComponent('مقالات'),'arts'],['#aud','aud'],['#vid','vid']];
+  document.getElementById('nav').innerHTML=items.map(function(i){return '<a href="'+i[0]+'" class="'+(h===i[0]?'on':'')+'">'+t(i[1])+'</a>';}).join('');
+  document.getElementById('ft').innerHTML=esc(t('foot'))+'<br>'+esc(t('attr'))+' <a href="https://commons.wikimedia.org/wiki/File:Harewood_House_The_Old_Library_(217980413).jpeg" target="_blank" rel="noopener">Wikimedia Commons</a><br><a href="https://afaq-almaarifa-ar.blogspot.com/p/blog-page_29.html" target="_blank" rel="noopener">'+esc(t('members'))+'</a> | <a href="'+BLOG+'/" target="_blank" rel="noopener">afaq-almaarifa-ar.blogspot.com</a>';
+  document.getElementById('tk').textContent=posts.slice(0,8).map(function(p){return p.title;}).join('  \u2726  ')||t('loading');
+  setStatus(statusKey);
+}
+function lab(p){return p.cats.filter(function(c){return c!=='مقالات'&&c!=='أخبار';}).join('، ');}
+function items(arr){return arr.length?arr.map(function(p){return '<a class="item" href="#p='+encodeURIComponent(p.id)+'"><h2>'+esc(p.title)+'</h2><small>'+esc(p.date)+' | '+esc(lab(p))+'</small><p>'+esc(p.snip)+'</p></a>';}).join(''):'<p class="note">'+esc(t('none'))+'</p>';}
+function searchBar(v){return '<div class="bar"><input id="q" type="search" placeholder="'+esc(t('search'))+'" aria-label="'+esc(t('search'))+'" value="'+esc(v||'')+'"></div>';}
+function bindSearch(){var i=document.getElementById('q');if(!i)return;i.onkeydown=function(e){if(e.key==='Enter'&&i.value.trim())location.hash='#s='+encodeURIComponent(i.value.trim());};}
+function secCards(){return '<div class="grid">'+SECS.map(function(s){return '<div class="card"><h3>'+esc(s[0])+'</h3>'+s[1].map(function(c){return '<a href="#l='+encodeURIComponent(c)+'">'+esc(c)+'</a>';}).join('')+'</div>';}).join('')+'</div>';}
+function home(){app.innerHTML='<div class="hero"></div><div class="box w"><h2>'+esc(t('welcome'))+'</h2><p>'+esc(t('wtxt'))+'</p></div>'+searchBar()+secCards()+'<h2 class="sec">'+esc(t('latest'))+'</h2>'+items(posts.slice(0,20));bindSearch();}
+function byLabel(l){return posts.filter(function(p){return p.cats.indexOf(l)>-1;});}
+function labelView(l,title,empty){
+  app.innerHTML='<h2 class="sec">'+esc(title||l)+'</h2><div id="lst">'+(byLabel(l).length?items(byLabel(l)):'<p class="note">'+esc(t('loading'))+'</p>')+'</div>';
+  if(navigator.onLine===false)return;
+  feed('/-/'+encodeURIComponent(l)+'?alt=json-in-script&max-results=50',function(a){merge(a);save();var el=document.getElementById('lst');if(el&&currentKey()==='l='+encodeURIComponent(l))el.innerHTML=a.length||byLabel(l).length?items(byLabel(l).length?byLabel(l):a):'<p class="note">'+esc(empty||t('none'))+'</p>';},function(){var el=document.getElementById('lst');if(el&&!byLabel(l).length)el.innerHTML='<p class="note">'+esc(empty||t('none'))+'</p>';});
+}
+function audioView(){
+  app.innerHTML='<h2 class="sec">'+esc(t('aud'))+'</h2><div id="lst"><p class="note">'+esc(t('loading'))+'</p></div>';
+  function show(a){var el=document.getElementById('lst');if(!el||currentKey()!=='aud')return;var w=a.filter(function(p){return p.audio;});el.innerHTML=w.length?w.map(function(p){return '<div class="box"><h3>'+esc(p.title)+'</h3><audio controls preload="none" src="'+esc(p.audio)+'"></audio><a class="btn" href="#p='+encodeURIComponent(p.id)+'">'+esc(t('open'))+'</a></div>';}).join(''):'<p class="note">'+esc(t('soon'))+'</p>';}
+  if(navigator.onLine===false){show(byLabel('صوتيات'));return;}
+  feed('/-/'+encodeURIComponent('صوتيات')+'?alt=json-in-script&max-results=30',function(a){merge(a);save();show(a);},function(){show(byLabel('صوتيات'));});
+}
+function searchView(s){
+  app.innerHTML=searchBar(s)+'<div id="lst"><p class="note">'+esc(t('loading'))+'</p></div>';bindSearch();
+  var local=posts.filter(function(p){return (p.title+' '+p.snip).indexOf(s)>-1;});
+  var el=document.getElementById('lst');if(local.length)el.innerHTML=items(local);
+  if(navigator.onLine===false){if(!local.length)el.innerHTML=items([]);return;}
+  feed('?alt=json-in-script&max-results=50&q='+encodeURIComponent(s),function(a){merge(a);save();var e2=document.getElementById('lst');if(e2&&currentKey()==='s='+encodeURIComponent(s))e2.innerHTML=items(a);},function(){});
 }
 function read(id){
   var p=posts.filter(function(x){return x.id===id;})[0];
   if(!p){location.hash='';return;}
-  app.innerHTML='<a class="btn" href="#">&rarr; الرجوع</a><article><h1>'+esc(p.title)+'</h1><small>'+esc(p.date)+'</small>'+sanitize(p.html)+'</article>'
-   +'<p><a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح المقال في المدونة</a></p>';
+  app.innerHTML='<a class="btn" href="javascript:history.back()">&rarr; '+esc(t('back'))+'</a><article><h1>'+esc(p.title)+'</h1><small>'+esc(p.date)+' | '+esc(lab(p))+'</small>'+(p.audio?'<audio controls preload="none" src="'+esc(p.audio)+'"></audio>':'')+sanitize(p.html)+'</article>'
+   +'<p><a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(t('open'))+'</a></p>';
   window.scrollTo(0,0);
 }
-function route(){var m=/^#p=(.+)$/.exec(location.hash);if(m)read(decodeURIComponent(m[1]));else list();}
-function status(t){st.textContent=t;}
-var c=load();if(c&&c.posts){posts=c.posts;status('محفوظ للقراءة دون اتصال');route();}else{app.innerHTML='<p class="note">جارٍ تحميل المقالات...</p>';}
+function currentKey(){return (location.hash||'#').slice(1);}
+function route(){
+  var k=currentKey(),m;chrome();
+  if(!k)home();
+  else if(k==='secs'){app.innerHTML='<h2 class="sec">'+esc(t('secs'))+'</h2>'+secCards();}
+  else if(k==='aud')audioView();
+  else if(k==='vid')labelView('فيديوهات',t('vid'),t('soon'));
+  else if((m=/^p=(.+)$/.exec(k)))read(decodeURIComponent(m[1]));
+  else if((m=/^l=(.+)$/.exec(k)))labelView(decodeURIComponent(m[1]));
+  else if((m=/^s=(.+)$/.exec(k)))searchView(decodeURIComponent(m[1]));
+  else home();
+}
+document.getElementById('bt').onclick=function(){theme=theme==='day'?'eye':theme==='eye'?'night':'day';ls('afaq-theme',theme);chrome();};
+document.getElementById('bl').onclick=function(){lang=lang==='ar'?'en':'ar';ls('afaq-lang',lang);route();};
+document.getElementById('br').onclick=function(){try{var d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(function(){return screen.orientation.lock(screen.orientation.type.indexOf('portrait')===0?'landscape':'portrait');}).catch(function(){});}else{document.exitFullscreen();}}catch(e){}};
+var c=load();if(c&&c.posts){posts=c.posts;statusKey='cached';}
+route();
 function fetchNow(){
-  if(navigator.onLine===false){status(posts.length?'دون اتصال: نسخة محفوظة':'لا يوجد اتصال');return;}
-  jsonp(BLOG+'/feeds/posts/default?alt=json-in-script&max-results=100',function(j){try{
-    if(!(j&&j.feed&&Array.isArray(j.feed.entry))){throw new Error('bad feed');}posts=map(j);save({t:Date.now(),posts:posts});status('محدّث');route();
-  }catch(e){status(posts.length?'تعذر التحديث: نسخة محفوظة':'تعذر التحميل');}},function(){status(posts.length?'تعذر التحديث: نسخة محفوظة':'تعذر التحميل');if(!posts.length)app.innerHTML='<p class="note">تعذر تحميل المقالات. افتح التطبيق مرة وأنت متصل ليُحفظ المحتوى.</p>';});
+  if(navigator.onLine===false){setStatus(posts.length?'off':'off');return;}
+  feed('?alt=json-in-script&max-results=100',function(a){merge(a);save();setStatus('ok');route();},function(){setStatus(posts.length?'fail':'nofeed');if(!posts.length)app.innerHTML='<p class="note">'+esc(t('nofeed'))+'</p>';});
 }
 window.addEventListener('hashchange',route);
 window.addEventListener('online',fetchNow);
-window.addEventListener('offline',function(){status('دون اتصال');});
+window.addEventListener('offline',function(){setStatus('off');});
 fetchNow();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
