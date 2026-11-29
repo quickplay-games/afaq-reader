@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آفاق المعرفة</title>
+<meta name="description" content="مدونة عربية للعلوم والتاريخ والطب والتقنية، مع قراءة دون اتصال">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--paper:#f3e9d2;--card:#fffaf0;--ink:#3a2a14;--navy:#1f3a5f;--red:#9a2c2c;--gold:#b8923a;--green:#2f4a33}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.9 "Cairo","Tajawal","Noto Naskh Arabic",system-ui,sans-serif}
+header{background:var(--navy);color:#f3e6c8;padding:14px 16px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:24px}
+header p{margin:0;font-size:14px;color:#e0d2a8}
+#st{float:left;font-size:13px;background:#2f4a33;border:1px solid var(--gold);border-radius:12px;padding:0 10px;margin-top:6px}
+main{max-width:760px;margin:0 auto;padding:12px}
+.bar{display:flex;gap:8px;margin:8px 0}
+.bar input{flex:1;padding:10px;border:1px solid var(--gold);border-radius:8px;background:var(--card);font:inherit;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}
+.chips button{flex:none;padding:6px 14px;border:1px solid var(--gold);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chips button.on{background:var(--green);color:#f3e6c8}
+.item{display:block;background:var(--card);border:1px solid #d9c9a0;border-radius:10px;padding:12px 14px;margin:0 0 12px;color:inherit;text-decoration:none}
+.item h2{margin:0 0 4px;font-size:19px;color:var(--navy);line-height:1.6}
+.item small{color:#7a6a45}
+.item p{margin:6px 0 0;font-size:15px}
+article{background:var(--card);border:1px solid #d9c9a0;border-radius:10px;padding:14px 16px}
+article h1{font-size:23px;color:var(--navy);line-height:1.6}
+article img{max-width:100%;height:auto;border-radius:6px}
+article figure{margin:12px 0}
+article figcaption{font-size:14px;color:#7a6a45}
+article a{color:var(--red)}
+.btn{display:inline-block;margin:6px 6px 0 0;padding:8px 16px;border-radius:10px;background:var(--green);color:#f3e6c8;border:1px solid var(--gold);font:inherit;cursor:pointer;text-decoration:none}
+.note{font-size:14px;color:#7a6a45;margin:10px 0}
+footer{max-width:760px;margin:0 auto;padding:14px;font-size:13px;color:#7a6a45;text-align:center}
+</style>
+</head>
+<body>
+<header><span id="st">...</span><h1>آفاق المعرفة</h1><p>نمضي مع الأفق إلى علمٍ أوسع</p></header>
+<main id="app"></main>
+<footer>المحتوى من مدونة آفاق المعرفة: <a href="https://afaq-almaarifa-ar.blogspot.com/" target="_blank" rel="noopener">afaq-almaarifa-ar.blogspot.com</a>. التطبيق لا يتتبع ولا يعرض إعلانات.</footer>
+<script>
+(function(){
+var BLOG='https://afaq-almaarifa-ar.blogspot.com';
+var KEY='afaq-cache-v1';
+var app=document.getElementById('app'),st=document.getElementById('st');
+var posts=[],cat='',q='';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){try{d.posts=d.posts.slice(0,40);localStorage.setItem(KEY,JSON.stringify(d));}catch(e2){try{d.posts=d.posts.slice(0,15);localStorage.setItem(KEY,JSON.stringify(d));}catch(e3){}}}}
+function map(j){return (j.feed.entry||[]).map(function(e){
+  var alt=(e.link||[]).filter(function(l){return l.rel==='alternate';})[0];
+  var html=(e.content&&e.content.$t)||(e.summary&&e.summary.$t)||'';
+  var tmp=document.createElement('div');tmp.innerHTML=html;
+  return {id:e.id.$t.split('post-')[1]||e.id.$t,title:e.title.$t,date:e.published.$t.slice(0,10),url:alt?alt.href:BLOG,
+    cats:(e.category||[]).map(function(c){return c.term;}),html:html,snip:(tmp.textContent||'').replace(/\s+/g,' ').trim().slice(0,150)};});}
+function jsonp(url,cb,fail){
+  var n='afaqcb'+Date.now(),s=document.createElement('script'),done=0;
+  window[n]=function(j){done=1;cb(j);s.remove();delete window[n];};
+  s.src=url+'&callback='+n;s.onerror=function(){if(!done){fail();s.remove();}};
+  document.head.appendChild(s);setTimeout(function(){if(!done)fail();},12000);
+}
+function sanitize(html){
+  var OK={P:1,BR:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1,UL:1,OL:1,LI:1,BLOCKQUOTE:1,PRE:1,CODE:1,A:1,IMG:1,STRONG:1,EM:1,B:1,I:1,U:1,S:1,SPAN:1,DIV:1,TABLE:1,THEAD:1,TBODY:1,TR:1,TH:1,TD:1,FIGURE:1,FIGCAPTION:1,HR:1,SMALL:1,SECTION:1,ARTICLE:1,SUB:1,SUP:1};
+  var AT={href:1,src:1,alt:1,title:1,dir:1,lang:1,colspan:1,rowspan:1,'class':1};
+  var d=new DOMParser().parseFromString(html,'text/html');
+  [].slice.call(d.body.querySelectorAll('*')).forEach(function(el){
+    if(!el.parentNode)return;
+    if(!OK[el.tagName]){
+      if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|FORM|LINK|META|BASE|SVG|MATH|NOSCRIPT|TEMPLATE)$/.test(el.tagName)){el.remove();}
+      else{while(el.firstChild)el.parentNode.insertBefore(el.firstChild,el);el.remove();}
+      return;}
+    [].slice.call(el.attributes).forEach(function(a){if(!AT[a.name])el.removeAttribute(a.name);});
+    ['href','src'].forEach(function(n){if(el.hasAttribute(n)){var ok=0;try{var u=new URL(el.getAttribute(n),BLOG);ok=(u.protocol==='https:'||u.protocol==='http:');if(ok)el.setAttribute(n,u.href);}catch(e){}if(!ok)el.removeAttribute(n);}});
+    if(el.tagName==='A'){el.target='_blank';el.rel='noopener noreferrer';}
+    if(el.tagName==='IMG'){el.loading='lazy';el.referrerPolicy='no-referrer';}
+  });
+  return d.body.innerHTML;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cats(){var m={};posts.forEach(function(p){p.cats.forEach(function(c){if(c!=='مقالات'&&c!=='أخبار')m[c]=1;});});return Object.keys(m);}
+function list(){
+  var cs=['الكل','أخبار','مقالات'].concat(cats());
+  var items=posts.filter(function(p){
+    return (!cat||cat==='الكل'||p.cats.indexOf(cat)>-1)&&(!q||(p.title+' '+p.snip).indexOf(q)>-1);});
+  app.innerHTML='<div class="bar"><input id="q" type="search" placeholder="ابحث" aria-label="بحث" value="'+esc(q)+'"></div>'
+   +'<div class="chips">'+cs.map(function(c){return '<button data-c="'+esc(c)+'" class="'+((cat||'الكل')===c?'on':'')+'">'+esc(c)+'</button>';}).join('')+'</div>'
+   +(items.length?items.map(function(p){return '<a class="item" href="#p='+encodeURIComponent(p.id)+'"><h2>'+esc(p.title)+'</h2><small>'+esc(p.date)+' | '+esc(p.cats.filter(function(c){return c!=='مقالات'&&c!=='أخبار';}).join('، '))+'</small><p>'+esc(p.snip)+'</p></a>';}).join(''):'<p class="note">لا توجد نتائج.</p>');
+  document.getElementById('q').oninput=function(e){q=e.target.value.trim();var pos=e.target.selectionStart;list();var i=document.getElementById('q');i.focus();i.setSelectionRange(pos,pos);};
+  [].forEach.call(app.querySelectorAll('.chips button'),function(b){b.onclick=function(){cat=b.getAttribute('data-c');list();};});
+}
+function read(id){
+  var p=posts.filter(function(x){return x.id===id;})[0];
+  if(!p){location.hash='';return;}
+  app.innerHTML='<a class="btn" href="#">&rarr; الرجوع</a><article><h1>'+esc(p.title)+'</h1><small>'+esc(p.date)+'</small>'+sanitize(p.html)+'</article>'
+   +'<p><a class="btn" href="'+esc(p.url)+'" target="_blank" rel="noopener">فتح المقال في المدونة</a></p>';
+  window.scrollTo(0,0);
+}
+function route(){var m=/^#p=(.+)$/.exec(location.hash);if(m)read(decodeURIComponent(m[1]));else list();}
+function status(t){st.textContent=t;}
+var c=load();if(c&&c.posts){posts=c.posts;status('محفوظ للقراءة دون اتصال');route();}else{app.innerHTML='<p class="note">جارٍ تحميل المقالات...</p>';}
+function fetchNow(){
+  if(navigator.onLine===false){status(posts.length?'دون اتصال: نسخة محفوظة':'لا يوجد اتصال');return;}
+  jsonp(BLOG+'/feeds/posts/default?alt=json-in-script&max-results=100',function(j){try{
+    if(!(j&&j.feed&&Array.isArray(j.feed.entry))){throw new Error('bad feed');}posts=map(j);save({t:Date.now(),posts:posts});status('محدّث');route();
+  }catch(e){status(posts.length?'تعذر التحديث: نسخة محفوظة':'تعذر التحميل');}},function(){status(posts.length?'تعذر التحديث: نسخة محفوظة':'تعذر التحميل');if(!posts.length)app.innerHTML='<p class="note">تعذر تحميل المقالات. افتح التطبيق مرة وأنت متصل ليُحفظ المحتوى.</p>';});
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('online',fetchNow);
+window.addEventListener('offline',function(){status('دون اتصال');});
+fetchNow();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+})();
+</script>
+</body>
+</html>
