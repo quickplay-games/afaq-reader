@@ -146,7 +146,7 @@ function chrome(){
   document.getElementById('bl').textContent=lang==='ar'?'EN':'ع';
   document.getElementById('bt').textContent=theme==='day'?'☀':theme==='eye'?'◐':'☾';
   var h=location.hash||'#';
-  var items=[['#','home'],['#secs','secs'],['#l='+encodeURIComponent('أخبار'),'news'],['#l='+encodeURIComponent('مقالات'),'arts'],['#aud','aud'],['#vid','vid']];
+  var items=[['#','home'],['#secs','secs'],['#news','news'],['#l='+encodeURIComponent('مقالات'),'arts'],['#aud','aud'],['#vid','vid']];
   document.getElementById('nav').innerHTML=items.map(function(i){return '<a href="'+i[0]+'" class="'+(h===i[0]?'on':'')+'">'+t(i[1])+'</a>';}).join('');
   document.getElementById('ft').innerHTML=esc(t('foot'))+'<br>'+esc(t('attr'))+' <a href="https://commons.wikimedia.org/wiki/File:Harewood_House_The_Old_Library_(217980413).jpeg" target="_blank" rel="noopener">Wikimedia Commons</a><br><a href="https://afaq-almaarifa-ar.blogspot.com/p/blog-page_29.html" target="_blank" rel="noopener">'+esc(t('members'))+'</a> | <a href="'+BLOG+'/" target="_blank" rel="noopener">afaq-almaarifa-ar.blogspot.com</a>';
   document.getElementById('tk').textContent=posts.slice(0,8).map(function(p){return p.title;}).join('  \u2726  ')||t('loading');
@@ -163,6 +163,13 @@ function labelView(l,title,empty,key){
   app.innerHTML='<h2 class="sec">'+esc(title||l)+'</h2><div id="lst">'+(byLabel(l).length?items(byLabel(l)):'<p class="note">'+esc(t('loading'))+'</p>')+'</div>';
   if(navigator.onLine===false)return;
   feed('/-/'+encodeURIComponent(l)+'?alt=json-in-script&max-results=50',function(a){merge(a);save();var el=document.getElementById('lst');if(el&&currentKey()===(key||'l='+encodeURIComponent(l)))el.innerHTML=a.length||byLabel(l).length?items(byLabel(l).length?byLabel(l):a):'<p class="note">'+esc(empty||t('none'))+'</p>';},function(){var el=document.getElementById('lst');if(el&&!byLabel(l).length)el.innerHTML='<p class="note">'+esc(empty||t('none'))+'</p>';});
+}
+function isNews(p){return p.cats.some(function(c){return c.indexOf('أخبار')===0;});}
+function newsView(){
+  function draw(){var el=document.getElementById('lst');if(el&&currentKey()==='news'){var a=posts.filter(isNews);el.innerHTML=a.length?items(a):'<p class="note">'+esc(t('none'))+'</p>';}}
+  app.innerHTML='<h2 class="sec">'+esc(t('news'))+'</h2><div id="lst"><p class="note">'+esc(t('loading'))+'</p></div>';draw();
+  if(navigator.onLine===false)return;
+  feed('?alt=json-in-script&max-results=500',function(a){merge(a);save();draw();},function(){draw();});
 }
 function audioView(){
   app.innerHTML='<h2 class="sec">'+esc(t('aud'))+'</h2><div id="lst"><p class="note">'+esc(t('loading'))+'</p></div>';
@@ -189,6 +196,7 @@ function route(){
   var k=currentKey(),m;chrome();
   if(!k)home();
   else if(k==='secs'){app.innerHTML='<h2 class="sec">'+esc(t('secs'))+'</h2>'+secCards();}
+  else if(k==='news')newsView();
   else if(k==='aud')audioView();
   else if(k==='vid')labelView('فيديوهات',t('vid'),t('soon'),'vid');
   else if((m=/^p=(.+)$/.exec(k)))read(decodeURIComponent(m[1]));
